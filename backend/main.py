@@ -2,11 +2,10 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+from pypinyin import lazy_pinyin, Style
+from snownlp import SnowNLP
 
-class UTF8JSONResponse(JSONResponse):
-    media_type = "application/json; charset=utf-8"
-
-app = FastAPI(default_response_class=UTF8JSONResponse)
+app = FastAPI()
 
 app.add_middleware(CORSMiddleware,
     allow_origins=["http://localhost:3000"],
@@ -16,7 +15,7 @@ class AnalyzeRequest(BaseModel):
         text:str
 
 profile = {
-    "heroTitle": "精致草台(后台)",
+    "heroTitle": "精致草台(main)",
     "heroSubtitle": "项目，创意，灵感，心得，我的作品",
     "featuredWork": {
     "kicker": "作品",
@@ -34,11 +33,21 @@ profile = {
 def get_profile():
     return profile
 
+def score_label(score):
+    if score >= 0.6:
+        return "偏积极"
+    elif score <= 0.4:
+        return "偏消极"
+    else:
+        return "中性"
+
 @app.post("/api/analyze")
 def analyze(req:AnalyzeRequest):
+    text = req.text
+    score = round(SnowNLP(text).sentiments, 2) 
     return {
         "text":req.text,
-        "score":0.5,
-        "label":"偏平静",
-        "pinyin":"(模块6再说)"
+        "score":score,
+        "label":score_label(score),
+        "pinyin": " ".join(lazy_pinyin(text, style=Style.TONE)),
     }
