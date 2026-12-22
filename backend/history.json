@@ -1,0 +1,23 @@
+[
+  {
+    "text": "今天挺冷的。",
+    "score": 0.5,
+    "label": "中性",
+    "pinyin": "jīn tiān tǐng lěng de 。",
+    "created_at": "2026-12-21T11:11:48+00:00"
+  },
+  {
+    "text": "\"牛来\"，“运转”",
+    "score": 0.57,
+    "label": "中性",
+    "pinyin": "\" niú lái \"，“ yùn zhuàn ”",
+    "created_at": "2026-12-21T11:14:23+00:00"
+  },
+  {
+    "text": "每天都有新惊喜",
+    "score": 0.94,
+    "label": "偏积极",
+    "pinyin": "měi tiān dōu yǒu xīn jīng xǐ",
+    "created_at": "2026-12-22T05:19:30+00:00"
+  }
+]
