@@ -28,7 +28,6 @@ export default function HomeView() {
         console.error(error);
       }
     }
-
     loadProfile();
   }, []);
 
